@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奶蛙 · 动作小剧场</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:white;font:15px system-ui,sans-serif;display:grid;place-items:center;min-height:100svh}
+main{width:min(94vw,560px);padding:16px 0 22px}header{display:flex;align-items:center;justify-content:space-between;padding:0 6px}strong{font-size:19px;letter-spacing:3px}output{font-size:13px;color:#ccc}output:before{content:"●";font-size:9px;margin-right:7px}
+svg{display:block;width:min(100%,calc(100svh - 325px));min-width:245px;height:auto;margin:auto;cursor:pointer;touch-action:manipulation}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}button{background:#131313;color:white;border:1px solid #393939;border-radius:14px;padding:13px 0;font:inherit;cursor:pointer;touch-action:manipulation}button:hover{border-color:white}button[aria-pressed=true]{background:white;color:black;font-weight:600}button:active{transform:scale(.96)}
+footer{text-align:center;font-size:12px;color:#aaa;margin-top:15px}
+svg{aspect-ratio:1;outline:1px solid #222;border-radius:12px}
+.display main{width:100%;padding:0}.display svg{width:100vmin;min-width:0;outline:none}.display main>:not(svg){display:none}
+
+section{display:flex;gap:4px;margin:6px 0 12px}section button{flex:1;border:none;background:transparent;color:#aaa;padding:9px 0;border-radius:9px;font-size:13px}
+#bank{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:220px;overflow:auto;scrollbar-width:thin}
+#bank button{padding:7px 0;font-size:14px;border-radius:10px}
+small{display:block;font:11px monospace;opacity:.72;margin-top:3px}
+[hidden]{display:none!important}
+svg{width:min(100%,max(250px,calc(100svh - 390px)))}
+@media(min-width:900px){main{width:min(96vw,1100px);display:grid;grid-template-columns:56% 42%;column-gap:2%;align-items:center}header,footer{grid-column:1/-1}svg{width:min(100%,80vh);grid-row:2/4}section{align-self:end}nav{align-self:start}#bank{max-height:none}.display main{display:block}}
+</style>
+<main><header><strong>奶龙</strong><output>自动待机</output></header>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" aria-label="点击奶蛙让它大笑">
+<ellipse id="shadow" cx="300" cy="534" rx="117" ry="7" fill="#292929"/>
+<g id="actor" fill="black" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<g id="side" transform="translate(117 -33) scale(.71)" fill="black" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path id="tail" d="M355 551Q465 570 351 614Z"/>
+<path id="far-arm" d="M190 326Q152 365 130 391Q87 419 106 463L153 472Z"/>
+<path id="far-leg" d="M169 560C160 640 190 670 222 715Q136 728 137 748Q138 763 253 746Q272 739 244 722Q250 645 273 600Z"/>
+<path d="M145 755Q145 746 154 742M161 755Q161 747 168 745" fill="none" stroke-width="3"/>
+<ellipse cx="191" cy="207" rx="13" ry="17"/>
+<ellipse style="fill:white" cx="187" cy="208" rx="6" ry="10" fill="black"/>
+<path id="body" d="M270 617C151 627 93 515 127 426C147 372 197 334 199 291C201 248 171 245 181 219C189 178 213 163 248 166C296 167 300 199 321 241C351 294 368 301 383 374C406 437 440 526 369 590C357 642 357 689 344 739C385 756 347 793 309 789L269 786Q249 770 320 738C296 699 279 655 270 617Z"/>
+<path d="M274 786Q275 776 282 771M296 788Q296 779 302 773M270 617Q289 616 299 610" fill="none" stroke-width="3"/>
+<path id="belly" d="M179 340C246 326 327 421 319 478C314 522 199 541 127 525" fill="none" stroke-width="3"/>
+<g id="face"><g id="lid">
+<ellipse cx="231" cy="198" rx="19" ry="18" stroke-width="3.5"/>
+<circle style="fill:white" cx="236" cy="199" r="10" stroke="none" fill="black"/>
+</g><path d="M180 232Q196 230 211 231" fill="black" stroke-width="4"/>
+</g>
+<path id="near-arm" d="M282 355Q280 376 287 395Q239 405 194 436L192 485C302 480 379 451 369 352"/>
+<path id="near-hand" fill="black" d="M194 436Q162 421 168 437L180 449Q142 449 146 461Q148 466 166 464Q141 468 148 478Q151 482 170 477Q150 486 159 493Q165 497 194 485Q186 461 194 436Z"/>
+<path id="far-hand" fill="black" d="M126 427C93 431 101 477 117 487L119 476Q127 474 120 461Q130 458 119 443Z"/>
+</g>
+<g id="front">
+<g id="legs"></g>
+<g id="torso"><path id="outline"/>
+<path id="tummy" fill="none" stroke-width="2.8"/>
+<g id="arms"></g>
+<g id="features" stroke-width="4">
+<g id="eyes"></g>
+<g id="brows" fill="none" stroke-width="3.6"><path id="browL"/><path id="browR"/></g>
+<g id="cheeks" stroke-width="2.8"><path d="M-56 0l-5 8m13-8-5 8M50 0l-5 8m13-8-5 8"/></g>
+<path id="mouth"/>
+<g id="grin">
+<path d="M-47 4Q0 17 47 4C40 81 -36 85 -47 4Z"/>
+<path fill="white" stroke="none" d="M-44 6Q0 18 44 6L38 18Q0 31 -38 18Z"/>
+<path d="M-24 48Q-10 31 3 41Q17 36 24 48Q0 67 -24 48" fill="white" stroke="none"/>
+<path d="M-13 66Q0 72 13 66" stroke-width="3"/>
+</g><g id="accent" stroke-width="4" fill="none"><path id="ink"/><path id="solid" fill="white" stroke="none"/></g></g></g></g></g></svg>
+<section><button id="emTab">小智表情 · 21</button><button id="actTab">原有动作 · 16</button><button id="scTab">固件场景 · 9</button></section><nav hidden></nav><nav id="bank"></nav><footer>轻点角色逗它笑 · 播放结束后自动待机</footer></main>
+<script>
+const $=id=>document.getElementById(id), attr=(el,k,v)=>el.setAttribute(k,v),
+tr=(el,v)=>attr(el,'transform',v), path=(id,d)=>attr($(id),'d',d),
+show=(id,b)=>$(id).style.display=b?'':'none',
+pair=(id,markup)=>$(id).innerHTML=[1,-1].map(n=>'<g transform="translate(300 0) scale('+n+' 1)">'+markup+'</g>').join('');
+pair('legs','<g><path d="M9 382Q18 452 34 507C26 532 53 532 98 529Q122 523 73 504Q94 432 82 365Z"/><path stroke-width="3" d="M93 528Q94 522 86 518M77 529Q78 523 71 520"/></g>');
+pair('arms','<g><path d="M78 245Q85 273 85 286Q68 287 32 323L41 363C135 344 161 300 112 222"/><path d="M33 323C13 306 3 313 19 330C-4 325 -5 339 15 344C-4 339 -4 354 15 357C1 358 5 370 21 368L43 363"/><g><path stroke-width="54" fill="none"/><path stroke="black" stroke-width="45" fill="none"/><path d="M33 323C13 306 3 313 19 330C-4 325 -5 339 15 344C-4 339 -4 354 15 357C1 358 5 370 21 368L43 363"/></g></g>');
+pair('eyes','<g><ellipse rx="17" ry="16"/><circle r="8.5" stroke="none" fill="white"/><path d="M-15 2Q0 -10 15 2" fill="none"/></g>');
+const names=['自动待机','正面','侧身','大笑','四处看','眨眼','散步','跳一跳','倾听','思考','说话','打盹','开心','难受','惊讶','害羞'],dur=[0,2,3,3.3,3.2,1,5.6,1.25,4,4,4,6,3,3.6,2.3,3.5];
+let mode=0,start=0,next=2,auto=true,clock=0,bag=[];
+const nav=document.querySelector('nav'),statusText=document.querySelector('output');
+let selected='',scene='';
+function play(i,idle=false){
+ dur[1]=2;selected=scene='';highlight();
+ emotion="neutral";level=null;repeat=false;mode=i;start=clock;auto=idle||!i;next=clock+dur[i]+1+Math.random()*1.5;
+ statusText.textContent=(auto&&i?'待机 · ':'')+names[i];
+ buttons.forEach((b,j)=>attr(b,'aria-pressed',j===(auto?0:i)));
+}
+const buttons=names.map((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>play(i);nav.append(b);return b});
+document.querySelector('svg').onclick=()=>play(3);
+// Robot integration: MilkFrog.play("listen", {loop:true}); MilkFrog.play("idle")
+const actions=['idle','front','side','laugh','look','blink','walk','jump','listen','think','talk','sleep','happy','sad','surprise','shy'];
+let repeat=false,emotion='neutral',level=null;
+const feelings=['neutral','happy','sad','surprise','shy'];
+const catalog={
+ neutral:'平静',happy:'开心',laughing:'捧腹大笑',funny:'笑出眼泪',sad:'难过',angry:'生气',crying:'哭泣',
+ loving:'喜爱',embarrassed:'尴尬',surprised:'惊讶',shocked:'震惊',thinking:'思考',winking:'单眼眨眼',
+ cool:'耍酷',relaxed:'放松',delicious:'馋嘴',kissy:'亲亲',confident:'自信',sleepy:'困倦',silly:'搞怪',confused:'困惑'
+};
+const keys=Object.keys(catalog),scenes={'nl_idle.raw':'待机','nl_laugh.raw':'本地大笑'};
+// Preview only: the firmware does not assign emotions to numbered reply files.
+const replies=['happy','confident','thinking','loving','cool','surprised','relaxed'];
+replies.forEach((key,i)=>scenes['nl_reply'+(i+1)+'.raw']='回答 '+(i+1));
+const tabs=[$('emTab'),$('actTab'),$('scTab')],bank=$('bank');
+let tab=0,items=[];
+function highlight(){items.forEach(([key,btn])=>attr(btn,'aria-pressed',key===(tab===2?scene:selected)))}
+function panel(n){
+ tab=n;tabs.forEach((el,i)=>attr(el,'aria-pressed',i===n));
+ nav.hidden=n!==1;bank.hidden=n===1;bank.innerHTML='';items=[];
+ if(n===1)return;
+ for(const [key,title] of Object.entries(n===0?catalog:scenes)){
+ const btn=document.createElement('button');btn.innerHTML=title+'<small>'+key+'</small>';
+ btn.onclick=()=>n===0?express(key):playScene(key);bank.append(btn);items.push([key,btn])
+ }highlight()
+}
+tabs.forEach((el,i)=>el.onclick=()=>panel(i));
+function assign(key){
+ emotion=selected=key;statusText.textContent=catalog[key]+' · '+key;highlight();return true
+}
+function express(key,opt={}){
+ if(!keys.includes(key))return false;
+ play(opt.talk?10:key==='sleepy'?11:1);repeat=!!opt.loop;
+ if(mode===1)dur[1]=key==='winking'?2.4:3.8;
+ return assign(key)
+}
+function playScene(key,opt={}){
+ if(!Object.hasOwn(scenes,key))return false;
+ if(key==='nl_idle.raw')play(0);
+ else if(key==='nl_laugh.raw')express('laughing',opt);
+ else express(replies[Number(key[8])-1],{...opt,talk:true});
+ scene=key;statusText.textContent=scenes[key]+' · '+key;highlight();return true
+}
+window.MilkFrog={actions:actions.slice(),emotions:keys.slice(),scenes:Object.keys(scenes),playScene,playEmotion:express,
+ receive(msg){return msg?.type==='llm'&&this.setEmotion(msg.emotion)},
+ play(name,options={}){
+ const id=actions.indexOf(name);if(id<0)return express(name,options);
+ play(id);repeat=!!options.loop&&id>0;
+ if(keys.includes(options.emotion))assign(options.emotion);
+ else if(feelings.includes(options.emotion))emotion=options.emotion;
+ return true
+ },setMouth(value){level=value===null?null:Math.min(1,Math.max(0,Number(value)||0))},
+ setEmotion(value){
+ const key=({shy:'embarrassed',surprise:'surprised',smile:'happy'})[value]||value;
+ if(!keys.includes(key))return false;
+ return mode===10?assign(key):express(key)
+ },
+ get state(){return {action:actions[mode],emotion:selected||emotion,scene,idle:auto,loop:repeat}}};
+const query=new URLSearchParams(location.search),options={loop:query.has('loop'),emotion:query.get('emotion')};
+document.body.classList.toggle('display',query.has('display'));
+panel(query.has('scene')?2:0);
+if(!playScene(query.get('scene'),options)&&!MilkFrog.play(query.get('action'),options)&&!express(options.emotion,options))play(0);
+const {sin,cos,PI,abs,max,min}=Math,clamp=x=>max(0,min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function frame(ms){
+ clock=ms/1000;
+ if(mode&&clock-start>=dur[mode]){if(repeat)start=clock;else play(0)}
+ if(!mode&&clock>=next){if(!bag.length)bag=[6,4,7,4].sort(()=>Math.random()-.5);play(bag.pop(),true)}
+ const t=clock-start,p=mode?t/dur[mode]:0,env=smooth(p*6)*smooth((1-p)*6),
+ mood=mode>=12?feelings[mode-11]:emotion,
+ strength=repeat?1:env,happy=mood==='happy'?strength:0,sad=mood==='sad'?strength:0,
+ wow=['surprise','surprised'].includes(mood)?strength:0,shy=['shy','embarrassed'].includes(mood)?strength:0,
+ listen=mode===8?env:0,think=mode===9||mood==="thinking"?env:0,talk=mode===10?strength:0,sleep=mode===11||mood==="sleepy"?env:0,
+ laugh=mode===3||mood==="laughing"?env:0,shake=sin(t*22)*laugh,walk=mode===6?sin(2*PI*p)*env:0,
+ step=mode===6?sin(20*PI*p)*env:0,
+ j=mode===7?clamp((t-.2)/.63):0,air=4*j*(1-j),
+ squash=mode===7?.1*(sin(PI*clamp(t/.23))+.72*sin(PI*clamp((t-.83)/.27))):0,
+ x=walk*101,breath=sin(clock*2.4),y=air*54+step*step*5,
+ sy=1-squash+.025*air+.008*breath,
+ look=mode===4?env*(1-2*smooth((p-.39)*9)):think*.8+listen*.38+walk*.45,
+ dx=look*5+step*2-shy*4,dy=mode===4?env*5*(smooth((p-.22)*10)*2-1-2*smooth((p-.66)*10)):mode===7?-4*air:1.4*sin(clock*1.6)-think*5+sad*4+shy*3,
+ blink=sleep>.6?1:mode===5?max(0,1-abs(t-.25)*8,1-abs(t-.61)*8):max(0,1-abs(clock%3.37-1.5)*9),
+ h=pose(mood,t)[0]*strength+look*23-32*laugh+shake*4+listen*13,down=pose(mood,t)[1]*strength+52*laugh+shake*9+dy+sleep*35+sad*17+shy*13-happy*7-wow*11+talk*4*sin(11*t)+listen*6*sin(t*4);
+ tr($('actor'),'translate('+(300+x)+' '+(530-y)+') scale('+(1+squash*.48)+' '+sy+') translate(-300 -530)');
+ attr($('shadow'),'cx',300+x);attr($('shadow'),'rx',117-air*38);
+ show('side',mode===2);show('front',mode!==2);
+ tr($('lid'),'translate(0 '+(198*blink)+') scale(1 '+(1-blink)+')');
+ if(mode!==2){
+ tr($('mouth'),'translate(0 0)');for(let i=0;i<2;i++)$('eyes').children[i].style.display='';
+ show("eyes",true);show("accent",false);
+ const bodyKey=mode===3?'laughing':mode===9?'thinking':mode===11?'sleepy':mode===14?'surprised':mode===15?'embarrassed':mood;
+ const power=(selected||mode>=9)?(repeat?smooth(t*3):env):0;
+ animateBody(bodyKey,t,power,laugh,step,air,shake,breath,mode===6?cos(20*PI*p)*cos(2*PI*p)*env:0,y);
+ const a=300+h,b=86+down;
+ path('outline', 'M'+a+' '+b+' C'+(a-74)+' '+b+' '+(a-57)+' '+(b+52)+' '+(194-12*laugh)+' '+(216+14*laugh)+' C133 310 151 440 300 440 C449 440 467 310 406 216 C'+(a+55)+' '+(b+52)+' '+(a+74)+' '+b+' '+a+' '+b+'Z');
+ path('tummy','M209 377 C184 325 220 237 300 237 C380 237 416 325 391 377 Q300 439 209 377Z');
+ for(let i=0;i<2;i++){
+ const n=i?-1:1,leg=$('legs').children[i].firstChild,arm=$('arms').children[i].firstChild,eye=$('eyes').children[i].firstChild;
+ tr(eye,'translate('+(35+n*h)+' '+(b+46)+')');
+ eye.children[0].style.display=eye.children[1].style.display=laugh>.12||blink>.84||happy>.68?'none':'';
+ eye.lastChild.style.display=laugh>.12||blink>.84||happy>.68?'':'none';
+ attr(eye.lastChild,'d','M-15 2Q0 '+(sleep>.5?9:-10)+' 15 2');
+ tr(eye.children[0],'scale('+(1+wow*.12)+' '+((1-blink)*(1-.18*sad+.18*wow-.23*shy))+')');
+ tr(eye.children[1],'scale(1 '+(1-blink)+') translate('+(n*dx-1)+' '+(dy-sad*2)+')');
+ }
+ show('grin',laugh>.05);show('mouth',laugh<=.05);
+ const syllable=(.51+.32*sin(t*19)+.17*sin(t*31))*smooth((sin(t*5.1)+.76)*4);
+ const jaw=talk*(level===null?syllable:level),w=21+happy*6-sad*5-wow*11-jaw*4,
+ curve=happy*20+shy*12-sad*(13+2*sin(t*27)),gap=jaw*46+wow*29+happy*4;
+ path('mouth','M'+(a-w)+' '+(b+72-curve*.25)+'q'+w+' '+(curve-gap*.21)+' '+(2*w)+' 0q'+(-w)+' '+(curve+gap*.79)+' '+(-2*w)+' 0Z');
+ tr($('brows'),'translate('+a+' '+(b+22-wow*3)+')');
+ attr($('brows'),'opacity',max(sad,wow,think,listen,shy));
+ path('browL','M-49 '+(sad*9)+' Q-31 '+(-wow*10+think*6)+' -20 '+(-sad*5+think*8));
+ path('browR','M49 '+(sad*9)+' Q31 '+(-wow*10-listen*7)+' 20 '+(-sad*5-think*5));
+ tr($('cheeks'),'translate('+a+' '+(b+59)+')');attr($('cheeks'),'opacity',max(shy,happy,laugh));
+ tr($('features'),'rotate('+(listen*12-think*7+shy*11-sad*5-laugh*8)+' '+a+' '+(b+50)+')');
+ tr($('grin'),'translate('+a+' '+(b+65)+') rotate(-2) scale('+(0.5+laugh*.5)+' '+(laugh+.13*shake)+')');
+ if(strength>.08)paint(mood,a,b,t,jaw,blink,strength);
+ }
+ requestAnimationFrame(frame)
+}
+// Face coordinates relative to the crown. Each field has an independent pose.
+// Local wrist targets, mirrored about the centre line. Feet stay planted unless lifted.
+function gesture(key,t,n){
+ const s=sin(t*4),v=sin(t*7),q=sin(t*12),r=sin(t*19),slow=sin(t*2.5),
+ right=n===1,beat=max(0,v),tap=max(0,n*v),wave=sin(t*9-.4);
+ // lean, compression, jump, wrist x/y, elbow x/y, foot lift, toe angle
+ switch(key){
+ case 'neutral':return [15*slow,4*slow,0,45+10*n*slow,327+12*n*slow,122,302,5*max(0,n*slow),3*n*slow];
+ case 'happy':return [13*s,10*v,31*beat,174+18*wave,153+28*v,165,255,10*tap,8*n*v];
+ case 'funny':return [19*v,24+12*q,0,right?51:63,right?311+11*q:198+9*q,131,284+13*q,12*tap,5*v];
+ case 'sad':return [12*slow,34+9*slow,0,135+7*n*slow,391+7*s,154,318,5*max(0,n*slow),-7];
+ case 'angry':return [6*r,17+10*q,0,120+8*r,309+11*q,193,286+6*q,31*tap,9*tap];
+ case 'crying':return [11*s,23+9*q,0,68+6*n*q,188+6*q+7*n*s,146,289,7*tap,4*n*s];
+ case 'loving':return [24*slow,-6*s,0,42+5*v,248+10*s,129,317,15*max(0,n*slow),8*n*slow];
+ case 'embarrassed':return [-23+9*s,12+6*s,0,right?90+7*v:49,right?133+10*v:347+8*s,153,right?225:301,right?16+7*s:0,right?-14:3];
+ case 'surprised':return [-15*s,8*v,24*beat,93+7*s,183+10*v,167,265,6*tap,8*v];
+ case 'shocked':return [10*q,-5+6*q,17*beat,132+12*r,111+10*q,170,192,16*tap,12*n*v];
+ case 'thinking':return [19+7*slow,6+5*s,0,right?36+4*s:56,right?207+5*v:313+5*s,125,305,right?0:8*beat,right?0:-8];
+ case 'winking':return [-20+12*s,8*s,0,right?181+18*wave:114,right?144+17*v:320,174,260,right?22+9*s:0,right?16:0];
+ case 'cool':return [-19+7*s,5*v,0,right?84+5*s:102,right?160+6*v:313,163,264,right?9*beat:0,right?10:-5];
+ case 'relaxed':return [22*slow,14+10*slow,0,191+15*slow,310+30*slow,157,293,7*max(0,n*slow),4*n*slow];
+ case 'delicious':return [11*s,9+6*v,0,43+5*v,209+9*v,125,293+10*s,9*tap,6*n*v];
+ case 'kissy':{const d=smooth((s+.45)/1.4);return [-17*d,7*s,0,right?39+150*d:54,right?191+27*d:317,137,278,right?23*d:0,12*d]}
+ case 'confident':return [23+7*s,-5+5*v,0,114,316+8*n*s,191,279,8*max(0,n*s),8*n];
+ case 'sleepy':return [27*slow,38+13*slow,0,53+10*n*slow,301+19*n*slow,130,311,5*max(0,n*slow),4*n*slow];
+ case 'silly':return [33*v,9*v,12*abs(v),176+13*n*s,230+77*n*v,162,270,38*tap,24*tap];
+ case 'confused':return [26*s,12+8*v,0,194,242+31*n*s,158,326,10*max(0,n*s),6*n*s];
+ }
+}
+function animateBody(key,t,f,laugh,step,air,shake,breath,stride,y){
+ const lead=gesture(key,t,1),mix=lead?f:0;
+ const lean=mix*(lead?.[0]||0),bend=mix*(lead?.[1]||0),hop=mix*(lead?.[2]||0);
+ tr($('torso'),'translate('+lean+' '+bend+') rotate('+lean*.21+' 300 406)');
+ tr($('front'),'translate(0 '+(-hop)+')');
+ attr($('shadow'),'rx',117-air*38-hop*.6);
+ for(let i=0;i<2;i++){
+ const n=i?-1:1,leg=$('legs').children[i].firstChild,arm=$('arms').children[i].firstChild;
+ const g=gesture(key,t,n);
+ const lift=mix*(g?.[7]||0),angle=mix*(g?.[8]||0);
+ tr(leg,'translate(0 '+(-max(0,n*step)*20+step*step*5-lift)+') rotate('+(-stride*10+air*6)+' 50 403) rotate('+angle+' 55 518) translate(50 530) skewX('+(-lean*.34)+') scale(1 '+(1-bend/139)+') translate(-50 -530)');
+ tr(arm,'translate('+(-laugh*4)+' '+(shake*6+breath*2+step*n*3)+')');
+ const moving=mix>.01;
+ arm.children[0].style.display=arm.children[1].style.display=moving?'none':'';
+ const rig=arm.children[2];rig.style.display=moving?'':'none';
+ const alpha=smooth(mix*3);
+ for(let k=0;k<2;k++){arm.children[k].style.display=alpha===1?'none':'';attr(arm.children[k],'opacity',1-alpha)}
+ attr(rig,'opacity',alpha);
+ if(!moving)continue;
+ const x=40+(g[3]-40)*mix,w=343+(g[4]-343)*mix,
+ ex=120+(g[5]-120)*mix,ey=302+(g[6]-302)*mix;
+ const d='M101 246 Q'+(ex*1.08)+' '+(ey-12)+' '+(.72*ex+.28*x)+' '+(.72*ey+.28*w)+' L'+x+' '+w;
+ attr(rig.children[0],'d',d);attr(rig.children[1],'d',d);
+ const dir=Math.atan2(ey-w,ex-x)*180/PI;
+ tr(rig.children[2],'translate('+x+' '+w+') rotate('+dir+') translate(-40 -343)');
+ }
+}
+
+function pose(k,t){
+ const s=sin(t*3),r=sin(t*19);
+ return ({funny:[6*s,7*r],angry:[3*r,10],crying:[4*s,12+3*r],loving:[9*s,-6*s],embarrassed:[-10,6],
+ shocked:[3*r,-17],winking:[9*s,4*s],cool:[-12,-7],relaxed:[3*s,8*s],delicious:[7*s,3*s],
+ kissy:[0,-8*s],confident:[13,-6],silly:[15*s,5*s],confused:[-14*s,4]})[k]||[0,0]
+}
+function paint(k,a,b,t,j,blink,strength){
+ const s=sin(t*3),r=sin(t*14),fall=(t*1.8%1)*36;
+ let ink='',solid='',mouth='',eyes=true,tilt=0;
+ const closed='M-49 43q14 15 28 0M21 43q14 15 28 0',
+ arcs='M-50 49q15 -20 30 0M20 49q15 -20 30 0',
+ smile='M-23 69Q0 92 23 69',
+ heart=(x,y,z)=>'M'+x+' '+y+'c'+[-2*z,-1.3*z,-z,-2.5*z,0,-1.5*z,z,-z,2*z,.2*z,0,1.5*z].join(' ')+'Z',
+ drop=(x,y)=>'M'+x+' '+y+'q-12 21 0 21q12 0 0 -21Z';
+ switch(k){
+ case 'neutral':case 'happy':case 'sad':case 'surprised':case 'thinking':case 'shy':case 'surprise':return;
+ case 'laughing':if(mode===10)tr($('grin'),'translate('+a+' '+(b+65)+') scale(1 '+(.45+j*.65)+')');return;
+ case 'funny':eyes=false;ink=arcs;solid=drop(-53,52+fall*.55)+drop(52,62+fall*.4);mouth='M-29 65Q0 76 29 65Q0 123 -29 65Z';tilt=7*s;break;
+ case 'angry':eyes=false;ink='M-52 30L-13 46M13 46L52 30M-48 34Q-46 70 -18 45M18 45Q46 70 48 34M69 18q10 0 10 -10m8 0q0 10 10 10m0 8q-10 0 -10 10m-8 0q0 -10 -10 -10';solid='M-37 41h12v10h-12ZM25 41h12v10h-12Z';mouth='M-20 80Q0 60 20 80';break;
+ case 'crying':eyes=false;ink=closed+'M-48 31l23 -8M25 23l23 8';solid=drop(-36,49+fall)+drop(36,49+(fall+17)%36);mouth='M-22 87Q0 '+(35+r*6)+' 22 87Q0 79 -22 87Z';break;
+ case 'loving':eyes=false;solid=heart(-32,62,16+s*2)+heart(32,62,16+s*2);mouth=smile;break;
+ case 'embarrassed':solid=drop(60,21+fall*.5);mouth='M-17 75l8 -4 9 5 9 -4 8 4';break;
+ case 'shocked':eyes=false;ink='M-55 46a20 22 0 1 0 40 0a20 22 0 1 0 -40 0M15 46a20 22 0 1 0 40 0a20 22 0 1 0 -40 0M-47 15l20 -4M27 11l20 4';solid='M-39 44h8v8h-8ZM31 44h8v8h-8Z';mouth='M-13 86a13 20 0 1 0 26 0a13 20 0 1 0 -26 0';break;
+ case 'winking':if(cos(t*5)<.45){$('eyes').children[0].style.display='none';ink='M49 36L22 46L49 51'}mouth=smile;tilt=8;break;
+ case 'cool':eyes=false;solid='M-58 33H58L52 53Q31 75 11 53L6 41H-6L-11 53Q-31 75 -52 53Z';ink='M-63 34H63';mouth='M-16 72Q4 83 24 66';tilt=-6;break;
+ case 'relaxed':eyes=false;ink=closed;mouth='M-17 70Q0 83 17 70';break;
+ case 'delicious':eyes=false;ink=arcs+drop(20,74+fall*.4);mouth='M-23 67Q0 101 23 67Z';tilt=5*s;break;
+ case 'kissy':eyes=false;ink=closed;solid=heart(33+fall,65-fall*.6,7+fall*.16);mouth='M-9 64Q18 62 2 73Q18 84 -9 83';tilt=-7;break;
+ case 'confident':ink='M-47 23l26 4M21 23q12 -9 25 -4';mouth='M-21 73Q14 82 26 62';tilt=-9;break;
+ case 'sleepy':eyes=false;ink=closed+'M66 31h16L66 48h16M87 1h22L87 23h22';mouth='M-9 76a9 '+(7+4*s)+' 0 1 0 18 0a9 '+(7+4*s)+' 0 1 0 -18 0';break;
+ case 'silly':$('eyes').children[1].style.display='none';ink='M-49 37L-22 47L-49 51';mouth=smile;solid='M-3 78Q7 '+(115+6*s)+' 18 75Z';tilt=11*s;break;
+ case 'confused':ink='M-45 22q13 -10 24 0M23 26l22 -3M72 24c0 -24 36 -19 26 0q-3 5 -12 10v6M86 50v2';mouth='M-16 74l29 -5';tilt=13*s;break;
+ }
+ show('eyes',eyes);show('accent',true);
+ tr($('accent'),'translate('+a+' '+b+')');attr($('accent'),'opacity',min(1,strength*3));
+ path('ink',ink||'M0 0');path('solid',solid||'M0 0');
+ if(tilt)tr($('features'),'rotate('+tilt+' '+a+' '+(b+50)+')');
+ if(mouth&&mode!==10){path('mouth',mouth);tr($('mouth'),'translate('+a+' '+b+')')}
+}
+
+requestAnimationFrame(frame)
+</script></html>
